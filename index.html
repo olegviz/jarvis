@@ -3,32 +3,24 @@
 <head>
 <meta charset="utf-8">
 <title>Джарвис</title>
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' blob:; worker-src 'self' blob:; style-src 'self'; connect-src wss://generativelanguage.googleapis.com; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' blob:; worker-src 'self' blob:; style-src 'self'; connect-src wss://generativelanguage.googleapis.com https://generativelanguage.googleapis.com https://api.piped.private.coffee https://geocoding-api.open-meteo.com https://api.open-meteo.com; img-src 'self' data:; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
 <meta name="referrer" content="no-referrer">
-<meta name="theme-color" content="#5e0c12">
+<meta name="theme-color" content="#000000">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Джарвис">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="apple-touch-icon" href="icon-180.png">
-<link rel="icon" href="icon-192.png">
-<link rel="stylesheet" href="style.css?v=2">
+<link rel="apple-touch-icon" href="icon-180.png?v=3">
+<link rel="icon" href="icon-192.png?v=3">
+<link rel="stylesheet" href="style.css?v=3">
 </head>
 <body>
 <main id="talk" hidden>
-  <header><h1>Джарвис</h1><button id="gear" class="plain">Ключ</button></header>
-  <button id="orb" aria-label="Начать или закончить разговор">
-    <svg viewBox="0 0 200 200" aria-hidden="true">
-      <circle class="plate" cx="100" cy="100" r="96"/>
-      <circle class="ring" cx="100" cy="100" r="80"/>
-      <g id="coils"></g>
-      <circle id="glow" cx="100" cy="100" r="46"/>
-      <circle class="core" cx="100" cy="100" r="34"/>
-    </svg>
-  </button>
-  <p id="state" role="status">Нажми на круг и говори</p>
+  <button id="gear" aria-label="Настройки"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg></button>
+  <button id="orb" aria-label="Начать или закончить разговор"><canvas id="ball" aria-hidden="true"></canvas></button>
+  <p id="state" role="status">Нажми и говори</p>
   <section id="text" aria-live="polite"><p id="you"></p><p id="he"></p></section>
   <a id="open" target="_blank" rel="noopener noreferrer" hidden></a>
 </main>
@@ -46,8 +38,10 @@
     <button id="save" class="btn">Готово</button>
   </details>
   <p id="keymsg" role="alert"></p>
+  <button id="back" class="plain" hidden>Назад к Джарвису</button>
+  <button id="unlearn" class="plain" hidden>Забыть всё, что он обо мне запомнил</button>
   <button id="forget" class="plain" hidden>Удалить ключ с телефона</button>
 </main>
-<script src="app.js?v=2"></script>
+<script src="app.js?v=3"></script>
 </body>
 </html>
