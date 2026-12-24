@@ -14,7 +14,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="icon" href="icon-192.png">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=2">
 </head>
 <body>
 <main id="talk" hidden>
@@ -34,14 +34,20 @@
 </main>
 <main id="setup" hidden>
   <h1>Джарвис</h1>
-  <p>Один раз вставь свой бесплатный ключ Google. Он хранится только в этом телефоне.</p>
-  <a class="btn light" href="https://aistudio.google.com/apikey" target="_blank" rel="noopener noreferrer">1. Открыть мои ключи и скопировать</a>
-  <label for="key">2. Вставить ключ сюда</label>
-  <input id="key" type="password" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false">
-  <button id="save" class="btn">3. Готово</button>
+  <p id="intro">Последний шаг. Наведи камеру на квадратный код на экране компьютера.</p>
+  <button id="scan" class="btn">Сканировать с компьютера</button>
+  <video id="cam" playsinline muted hidden></video>
+  <button id="scanstop" class="plain" hidden>Закрыть камеру</button>
+  <details id="manual">
+    <summary>Или вставить ключ вручную</summary>
+    <a class="btn light" href="https://aistudio.google.com/apikey" target="_blank" rel="noopener noreferrer">Открыть мои ключи Google</a>
+    <label for="key">Вставь скопированный ключ</label>
+    <input id="key" type="password" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false">
+    <button id="save" class="btn">Готово</button>
+  </details>
   <p id="keymsg" role="alert"></p>
   <button id="forget" class="plain" hidden>Удалить ключ с телефона</button>
 </main>
-<script src="app.js"></script>
+<script src="app.js?v=2"></script>
 </body>
 </html>

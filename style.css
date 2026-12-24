@@ -25,3 +25,7 @@ button,input,.btn{font:inherit;color:inherit}
 input{width:100%;min-height:52px;padding:0 14px;border-radius:14px;border:2px solid var(--gold);background:var(--deep)}
 :focus-visible{outline:3px solid var(--core);outline-offset:3px}
 @media(prefers-reduced-motion:reduce){.wait #coils{animation:none}}
+video{width:100%;aspect-ratio:1;object-fit:cover;border-radius:14px;border:3px solid var(--gold);background:var(--deep)}
+summary{min-height:44px;display:flex;align-items:center;justify-content:center;text-decoration:underline;text-underline-offset:4px;list-style:none}
+summary::-webkit-details-marker{display:none}
+details[open]>*{margin-bottom:12px}details .btn{width:100%}details label{display:block}

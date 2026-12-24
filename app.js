@@ -193,14 +193,54 @@ function stop(msg) {
 
 $('orb').onclick = () => live ? stop('Нажми на круг и говори') : start();
 $('gear').onclick = () => { if (live) stop('Нажми на круг и говори'); $('keymsg').textContent = ''; show(true); };
+/* ---------- key: camera or by hand ---------- */
+let camera = null, looking = 0;
+function closeCam() {
+  cancelAnimationFrame(looking); looking = 0;
+  camera?.getTracks().forEach(t => t.stop()); camera = null;
+  $('cam').srcObject = null; $('cam').hidden = $('scanstop').hidden = true; $('scan').hidden = $('manual').hidden = false;
+}
+const loadReader = () => window.jsQR ? Promise.resolve() : new Promise((ok, bad) => {
+  const s = document.createElement('script'); s.src = 'jsqr.js'; s.onload = ok; s.onerror = () => bad(new Error('reader')); document.head.append(s);
+});
+$('scan').onclick = async () => {
+  $('keymsg').textContent = ''; $('scan').hidden = $('manual').hidden = true;
+  try {
+    camera = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'environment', width: { ideal: 1280 } } });
+    await loadReader();
+    const v = $('cam'); v.srcObject = camera; v.hidden = $('scanstop').hidden = false; await v.play();
+    const c = document.createElement('canvas'), g = c.getContext('2d', { willReadFrequently: true }); let last = 0;
+    const step = now => {
+      if (!camera) return;
+      looking = requestAnimationFrame(step);
+      if (now - last < 160 || !v.videoWidth) return;
+      last = now;
+      const k = Math.min(1, 800 / Math.max(v.videoWidth, v.videoHeight)); c.width = v.videoWidth * k; c.height = v.videoHeight * k;
+      g.drawImage(v, 0, 0, c.width, c.height);
+      const hit = window.jsQR(g.getImageData(0, 0, c.width, c.height).data, c.width, c.height);
+      if (!hit?.data) return;
+      const m = /^jarviskey:([\w.-]{20,})$/.exec(hit.data);
+      if (!m) { $('keymsg').textContent = 'Это другой код. Наведи на код Джарвиса на компьютере.'; return; }
+      closeCam(); keep(m[1]);
+    };
+    looking = requestAnimationFrame(step);
+  } catch (err) {
+    console.error(err); closeCam();
+    $('keymsg').textContent = err.name === 'NotAllowedError' ? 'Разреши камеру для этой страницы.' : 'Камера не включилась. Нажми ещё раз.';
+  }
+};
+$('scanstop').onclick = closeCam;
+function keep(k) {
+  if (!store.set(k)) { $('keymsg').textContent = 'Телефон не дал сохранить ключ. Выключи частный режим.'; return; }
+  $('key').value = ''; $('keymsg').textContent = ''; handle = null; show(false); say('Готово. Нажми на круг и говори');
+}
 $('save').onclick = () => {
   const k = $('key').value.trim();
   if (!k && store.get()) return show(false);
   if (!/^[\w.-]{20,}$/.test(k)) { $('keymsg').textContent = 'Это не похоже на ключ. Скопируй его целиком.'; return; }
-  if (!store.set(k)) { $('keymsg').textContent = 'Телефон не дал сохранить ключ. Выключи частный режим.'; return; }
-  $('key').value = ''; $('keymsg').textContent = ''; handle = null; show(false);
+  keep(k);
 };
 $('forget').onclick = () => { store.set(''); $('keymsg').textContent = 'Ключ удалён.'; show(true); };
-document.addEventListener('visibilitychange', () => { if (document.hidden && live) stop('Нажми на круг и говори'); });
+document.addEventListener('visibilitychange', () => { if (!document.hidden) return; if (camera) closeCam(); if (live) stop('Нажми на круг и говори'); });
 show(!store.get());
 }
