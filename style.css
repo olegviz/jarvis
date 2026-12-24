@@ -1,0 +1,27 @@
+*{box-sizing:border-box}
+:root{color-scheme:dark;--red:#6d0f15;--deep:#45070c;--gold:#e8b04a;--ink:#fff6ea;--core:#e6f8ff}
+html,body{height:100%;margin:0}
+body{background:var(--red);color:var(--ink);font:17px/1.45 -apple-system,"SF Pro Text","Segoe UI",Roboto,sans-serif;-webkit-tap-highlight-color:transparent}
+main{height:100%;max-width:520px;margin:auto;display:flex;flex-direction:column;padding:calc(16px + env(safe-area-inset-top)) 20px calc(20px + env(safe-area-inset-bottom))}
+main[hidden],[hidden]{display:none!important}
+header{display:flex;justify-content:space-between;align-items:center}
+h1{font-size:32px;line-height:1.05;margin:0}
+button,input,.btn{font:inherit;color:inherit}
+.plain{background:none;border:0;min-height:44px;padding:0 8px;text-decoration:underline;text-underline-offset:4px}
+#orb{background:none;border:0;padding:0;margin:7vh auto 3vh;width:min(74vw,42vh);aspect-ratio:1;flex:none;border-radius:50%;touch-action:manipulation}
+#orb svg{width:100%;height:100%;display:block}
+.plate{fill:var(--deep)}.ring{fill:none;stroke:var(--gold);stroke-width:5}
+#coils rect{fill:var(--gold);opacity:.45}.on #coils rect{opacity:1}
+#glow{fill:#8fdcff;opacity:.15;transform-origin:100px 100px}.core{fill:#a98b86}
+.on .core{fill:var(--core)}.on #glow{opacity:.55}
+.wait #coils{animation:spin 3s linear infinite;transform-origin:100px 100px}
+@keyframes spin{to{transform:rotate(360deg)}}
+#state{text-align:center;font-size:19px;font-weight:600;margin:0 0 14px}
+#text{flex:1;min-height:0;overflow-y:auto}
+#text p{margin:0 0 10px;overflow-wrap:anywhere}#you{color:#f0c9b6}#he{font-size:20px}
+.btn,#open{display:flex;align-items:center;justify-content:center;text-align:center;min-height:54px;padding:10px 18px;border:0;border-radius:14px;background:var(--gold);color:#2b0508;font-weight:700;text-decoration:none}
+.light{background:var(--ink)}
+#setup{gap:16px;justify-content:center}#setup p{margin:0}
+input{width:100%;min-height:52px;padding:0 14px;border-radius:14px;border:2px solid var(--gold);background:var(--deep)}
+:focus-visible{outline:3px solid var(--core);outline-offset:3px}
+@media(prefers-reduced-motion:reduce){.wait #coils{animation:none}}
